@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bite – Delicious Moments</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --cream:#f0ebe3; --dark:#1c1c1c; --rust:#8b3a2a; --olive:#5a6e3a; --white:#ffffff; }
+    html { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
+    body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--dark); overflow-x: hidden; width: 100%; min-width: 0; position: relative; }
+    body > * { max-width: 100%; min-width: 0; }
+
+    nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:14px 52px; background:#111; border-bottom:1px solid #222; width:100%; box-sizing:border-box; }
+    .logo { display:flex; align-items:center; gap:16px; text-decoration:none; color:white; }
+    .logo img { width:72px; height:72px; object-fit:contain; display:block; }
+    .logo-text { display:flex; flex-direction:column; line-height:1.2; }
+    .logo-text .line1 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; letter-spacing:.02em; color:white; }
+    .logo-text .line2 { font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:500; letter-spacing:.04em; color:rgba(255,255,255,.85); }
+    .nav-links { display:flex; align-items:center; gap:30px; list-style:none; }
+    .nav-links a { text-decoration:none; font-size:.93rem; font-weight:500; color:#ccc; transition:color .2s; }
+    .nav-links a.active, .nav-links a:hover { color:white; }
+    .nav-cta { background:var(--rust); color:white; border-radius:50px; padding:11px 26px; font-size:.93rem; font-weight:600; text-decoration:none; transition:opacity .2s; }
+    .nav-cta:hover { opacity:.9; }
+    .nav-right { display:flex; align-items:center; gap:20px; }
+    .hamburger { display:none; flex-direction:column; justify-content:center; gap:6px; width:44px; height:44px; padding:10px; background:transparent; border:1px solid rgba(255,255,255,.25); border-radius:10px; cursor:pointer; transition:all .25s; }
+    .hamburger span { display:block; width:22px; height:2px; background:white; border-radius:1px; transition:transform .25s, opacity .25s; }
+    nav.nav-open .hamburger span:nth-child(1) { transform:translateY(8px) rotate(45deg); }
+    nav.nav-open .hamburger span:nth-child(2) { opacity:0; }
+    nav.nav-open .hamburger span:nth-child(3) { transform:translateY(-8px) rotate(-45deg); }
+    .nav-cta-mob { display:none; }
+    .nav-close-li { display:none; }
+
+    .hero { min-height:100vh; display:grid; grid-template-columns:40% 60%; padding-top:120px; max-width:100%; overflow:hidden; min-width:0; }
+    .hero-left { display:flex; flex-direction:column; justify-content:center; padding:60px 40px 60px 52px; min-width:0; overflow:hidden; }
+    .bubble-wrap { margin-bottom:42px; max-width:100%; overflow:hidden; }
+    .bubble { display:inline-block; background:var(--white); border-radius:56px; padding:8px 28px; font-family:'Playfair Display',serif; font-size:clamp(3.2rem,5.5vw,5.2rem); font-weight:900; color:var(--dark); line-height:1.05; margin-bottom:8px; max-width:100%; }
+    .bubble-row { display:block; }
+    .bubble-row:nth-child(2) { margin-left:120px; }
+    .hero-label { text-transform:uppercase; letter-spacing:.18em; font-size:.72rem; font-weight:600; color:#999; margin-bottom:10px; }
+    .hero-tagline { font-size:clamp(1.4rem,2.3vw,1.9rem); font-weight:700; line-height:1.25; max-width:320px; }
+    .hero-right { position:relative; padding:40px 40px 24px 24px; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; }
+    .hero-img-wrap { width:100%; max-width:100%; min-height:560px; height:100%; border-radius:24px; overflow:hidden; position:relative; box-shadow:0 25px 60px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.06), 0 0 0 8px var(--cream); }
+    .hero-img-wrap::before { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.25) 0%, transparent 45%); z-index:1; pointer-events:none; }
+    .hero-img-wrap img { width:100%; height:100%; min-height:560px; object-fit:cover; display:block; transition:transform .6s ease; max-width:100%; }
+    .hero-img-wrap:hover img { transform:scale(1.03); }
+    .hero-pill { position:absolute; bottom:32px; right:24px; left:24px; background:var(--olive); border-radius:50px; padding:14px 22px; display:flex; align-items:center; gap:12px; color:white; font-weight:600; font-size:.95rem; max-width:280px; margin-left:auto; box-shadow:0 10px 35px rgba(0,0,0,.25); animation:fadeRight .7s .5s both; z-index:2; }
+    .hero-pill-icon { width:38px; height:38px; border-radius:50%; border:2px solid rgba(255,255,255,.45); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    @keyframes fadeRight { from{opacity:0;transform:translateX(24px)} to{opacity:1;transform:translateX(0)} }
+
+    .stats { background:linear-gradient(135deg, #2d2a26 0%, #1f1d1a 50%, #1a1816 100%); display:flex; justify-content:center; align-items:stretch; padding:72px 52px; flex-wrap:wrap; gap:20px; max-width:100%; overflow-x:hidden; }
+    .stat { text-align:center; flex:1; min-width:160px; max-width:240px; padding:40px 28px; background:rgba(255,255,255,.06); border-radius:20px; border:1px solid rgba(255,255,255,.1); box-shadow:0 8px 32px rgba(0,0,0,.25); transition:transform .25s ease, box-shadow .25s ease, background .25s ease; position:relative; overflow:hidden; }
+    .stat::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, var(--rust), var(--olive)); opacity:.95; }
+    .stat:hover { transform:translateY(-6px); box-shadow:0 20px 56px rgba(0,0,0,.4); background:rgba(255,255,255,.1); }
+    .stat-num { font-family:'Playfair Display',serif; font-size:clamp(3rem,5vw,3.8rem); font-weight:800; color:#f5ebe6; line-height:1; letter-spacing:-.03em; display:block; text-shadow:0 2px 16px rgba(0,0,0,.25); font-variant-numeric:tabular-nums; }
+    .stat-num::after { content:''; display:block; width:48px; height:4px; background:linear-gradient(90deg, var(--rust), var(--olive)); margin:18px auto 0; border-radius:3px; opacity:.95; box-shadow:0 0 12px rgba(139,58,42,.4); }
+    .stat-lbl { font-family:'Cormorant Garamond',serif; font-size:.9rem; color:rgba(255,255,255,.88); margin-top:20px; text-transform:uppercase; letter-spacing:.18em; font-weight:600; line-height:1.5; }
+    .stat-div { display:none; }
+
+    .about { display:grid; grid-template-columns:1fr 1fr; gap:64px; padding:100px 52px; align-items:center; max-width:100%; overflow:hidden; min-width:0; }
+    .about-imgs { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:240px 240px; gap:14px; min-width:0; }
+    .ai { border-radius:18px; overflow:hidden; }
+    .ai img { width:100%; height:100%; object-fit:cover; display:block; }
+    .ai:first-child { grid-row:span 2; }
+    .tag { text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:700; color:var(--rust); display:block; margin-bottom:14px; }
+    .about-text { min-width:0; max-width:100%; }
+    .about-text h2 { font-family:'Playfair Display',serif; font-size:clamp(1.9rem,3vw,2.7rem); font-weight:800; line-height:1.18; margin-bottom:18px; max-width:100%; }
+    .about-text p { font-size:.97rem; line-height:1.82; color:#555; margin-bottom:16px; max-width:400px; }
+    .btn-outline { display:inline-block; border:2px solid var(--rust); color:var(--rust); border-radius:50px; padding:11px 26px; font-size:.93rem; font-weight:600; text-decoration:none; transition:all .2s; }
+    .btn-outline:hover { background:var(--rust); color:white; }
+
+    .menu { background:linear-gradient(180deg, #1a1816 0%, #1f1d1b 30%, #252220 100%); padding:100px 52px 120px; color:white; position:relative; overflow:hidden; max-width:100%; }
+    .menu::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent); opacity:.8; }
+    .sec-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; flex-wrap:wrap; gap:16px; }
+    .sec-head h2 { font-family:'Playfair Display',serif; font-size:clamp(1.9rem,3vw,2.6rem); font-weight:800; line-height:1.2; }
+    .menu .sec-head { margin-bottom:56px; align-items:flex-end; }
+    .menu .sec-head .tag { font-family:'Cormorant Garamond',serif; font-size:.85rem; letter-spacing:.25em; color:#d4a574; font-weight:600; margin-bottom:12px; display:inline-block; }
+    .menu .sec-head h2 { font-family:'Playfair Display',serif; font-size:clamp(2.1rem,3.5vw,2.85rem); font-weight:800; line-height:1.22; color:#f5f0eb; letter-spacing:.02em; max-width:420px; }
+    .menu .sec-head h2::after { content:''; display:block; width:60px; height:4px; background:linear-gradient(90deg, var(--rust), var(--olive)); border-radius:2px; margin-top:18px; }
+    .menu .sec-head .nav-cta { padding:14px 32px; font-size:.95rem; letter-spacing:.06em; box-shadow:0 6px 24px rgba(139,58,42,.35); transition:transform .2s ease, box-shadow .2s ease; }
+    .menu .sec-head .nav-cta:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(139,58,42,.45); }
+    .menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; min-width:0; }
+    .mc { background:linear-gradient(165deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,.04) 40%, rgba(255,255,255,.02) 100%); border:1px solid rgba(255,255,255,.14); border-radius:24px; overflow:hidden; transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s ease, border-color .35s ease; box-shadow:0 12px 40px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.15) inset; position:relative; }
+    .mc::before { content:''; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg, var(--rust), var(--olive)); opacity:0; transition:opacity .35s ease; z-index:2; }
+    .mc:hover { transform:translateY(-12px) scale(1.02); box-shadow:0 32px 64px rgba(0,0,0,.45), 0 0 48px rgba(139,58,42,.18), 0 0 0 1px rgba(255,255,255,.12); border-color:rgba(255,255,255,.22); }
+    .mc:hover::before { opacity:1; }
+    .mc-img { height:240px; overflow:hidden; position:relative; }
+    .mc-img::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.5) 0%, rgba(0,0,0,.1) 40%, transparent 70%); pointer-events:none; }
+    .mc-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.2,.9,.3,1); }
+    .mc:hover .mc-img img { transform:scale(1.1); }
+    .mc-body { padding:28px 26px 26px; position:relative; }
+    .mc-body::before { content:''; position:absolute; top:0; left:26px; right:26px; height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent); }
+    .mc-body h3 { font-family:'Playfair Display',serif; font-size:1.28rem; font-weight:700; margin-bottom:12px; color:white; letter-spacing:.02em; line-height:1.25; text-shadow:0 1px 2px rgba(0,0,0,.2); }
+    .mc-body p { font-size:.9rem; color:rgba(255,255,255,.75); line-height:1.7; margin-bottom:20px; }
+    .mc-foot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .price { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:#f0c4a8; letter-spacing:.03em; text-shadow:0 0 20px rgba(240,196,168,.3); }
+    .btn-ord { background:linear-gradient(135deg, var(--rust) 0%, #9a4234 100%); color:white; border:none; border-radius:50px; padding:12px 24px; font-size:.88rem; font-weight:600; cursor:pointer; transition:transform .25s ease, box-shadow .25s ease; box-shadow:0 6px 20px rgba(139,58,42,.45); letter-spacing:.04em; }
+    .btn-ord:hover { transform:scale(1.06); box-shadow:0 8px 28px rgba(139,58,42,.55), 0 0 0 1px rgba(255,255,255,.2) inset; }
+
+    .events { padding:100px 52px 120px; background:linear-gradient(180deg, var(--cream) 0%, #f8f5f0 50%, var(--cream) 100%); position:relative; max-width:100%; overflow:hidden; }
+    .events .sec-head { margin-bottom:52px; }
+    .events .sec-head .tag { font-family:'Cormorant Garamond',serif; font-size:.85rem; letter-spacing:.25em; color:var(--rust); font-weight:600; margin-bottom:10px; display:inline-block; }
+    .events .sec-head h2 { font-family:'Playfair Display',serif; font-size:clamp(2rem,3.2vw,2.75rem); font-weight:800; line-height:1.22; color:var(--dark); letter-spacing:.01em; }
+    .events .sec-head h2::after { content:''; display:block; width:56px; height:4px; background:linear-gradient(90deg, var(--rust), var(--olive)); border-radius:2px; margin-top:16px; }
+    .events .sec-head .btn-outline { padding:12px 28px; font-size:.92rem; letter-spacing:.05em; transition:transform .2s ease, box-shadow .2s ease; }
+    .events .sec-head .btn-outline:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(139,58,42,.2); }
+    .events-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:0; min-width:0; }
+    .ev { background:var(--white); border-radius:24px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.04); transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s ease; position:relative; }
+    .ev:hover { transform:translateY(-10px); box-shadow:0 24px 56px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.06); }
+    .ev-img { height:260px; position:relative; overflow:hidden; }
+    .ev-img::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.35) 0%, transparent 50%); pointer-events:none; }
+    .ev-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s cubic-bezier(.2,.9,.3,1); }
+    .ev:hover .ev-img img { transform:scale(1.06); }
+    .ev-badge { position:absolute; top:18px; left:18px; background:linear-gradient(135deg, var(--rust), #9a4234); color:white; border-radius:50px; padding:8px 18px; font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; box-shadow:0 4px 16px rgba(139,58,42,.35); z-index:2; }
+    .ev-body { padding:26px 24px 28px; }
+    .ev-date { font-size:.8rem; color:var(--rust); font-weight:700; margin-bottom:10px; letter-spacing:.06em; }
+    .ev-body h3 { font-family:'Playfair Display',serif; font-size:1.22rem; font-weight:700; margin-bottom:12px; color:var(--dark); line-height:1.28; }
+    .ev-body p { font-size:.9rem; color:#555; line-height:1.7; }
+
+    .testi { background:var(--cream); padding:100px 52px; max-width:100%; overflow:hidden; }
+    .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:48px; min-width:0; }
+    .tc { background:var(--white); border-radius:18px; padding:26px; box-shadow:0 2px 14px rgba(0,0,0,.05); }
+    .stars { color:#e8a020; margin-bottom:12px; }
+    .tc p { font-size:.93rem; line-height:1.72; color:#444; margin-bottom:18px; }
+    .rev { display:flex; align-items:center; gap:11px; }
+    .rev-av { width:40px; height:40px; border-radius:50%; background:var(--rust); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; }
+    .rev-name { font-weight:600; font-size:.88rem; }
+    .rev-role { font-size:.78rem; color:#aaa; }
+
+    .cta-ban { background:var(--rust); color:white; padding:76px 52px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:28px; max-width:100%; overflow:hidden; }
+    .cta-ban h2 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:800; max-width:480px; line-height:1.2; }
+    .btn-white { background:white; color:var(--rust); border:none; border-radius:50px; padding:15px 34px; font-size:.97rem; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block; }
+
+    footer { background:#111; color:#ccc; padding:60px 52px 28px; max-width:100%; overflow:hidden; }
+    .ft { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:36px; margin-bottom:44px; min-width:0; }
+    .fb p { font-size:.87rem; line-height:1.72; color:#777; max-width:240px; margin-top:10px; }
+    .fc h4 { font-size:.87rem; font-weight:700; color:white; margin-bottom:16px; }
+    .fc ul { list-style:none; }
+    .fc ul li { margin-bottom:9px; }
+    .fc ul li a { text-decoration:none; color:#777; font-size:.85rem; }
+    .fc ul li a:hover { color:white; }
+    .fb-bot { border-top:1px solid #222; padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .fb-bot p { font-size:.8rem; color:#444; }
+
+    .fade { opacity:0; transform:translateY(22px); animation:up .65s forwards; }
+    .d1{animation-delay:.1s} .d2{animation-delay:.25s}
+    @keyframes up { to{opacity:1;transform:translateY(0)} }
+
+    @media(max-width:920px){
+      nav{padding:14px 22px}
+      .nav-right{display:flex; align-items:center}
+      .hamburger{display:flex}
+      .nav-cta{display:none}
+      .nav-links{ position:fixed; top:0; left:0; right:0; width:100%; height:100vh; background:linear-gradient(165deg, #0f0e0d 0%, #1a1514 35%, #151210 100%); flex-direction:column; justify-content:center; padding:100px 28px 50px; gap:0; z-index:201; transform:translateX(100%); opacity:0; visibility:hidden; transition:transform .35s cubic-bezier(.25,.46,.45,.94), opacity .35s ease, visibility .35s; box-shadow:-8px 0 32px rgba(0,0,0,.4); }
+      nav.nav-open{ z-index:202; }
+      .nav-links::before{ content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, var(--rust), var(--olive), transparent); opacity:.4; }
+      .nav-links li{ margin:0; border-bottom:1px solid rgba(255,255,255,.06); transition:background .25s ease; }
+      .nav-links li:not(.nav-close-li):not(.nav-cta-mob):hover{ background:rgba(255,255,255,.03); }
+      .nav-links a{ display:block; padding:18px 20px 18px 24px; font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:600; color:rgba(255,255,255,.88); letter-spacing:.04em; transition:color .25s ease, padding-left .25s ease; border-left:3px solid transparent; }
+      .nav-links a:hover{ color:white; padding-left:28px; border-left-color:var(--rust); }
+      .nav-close-li{ display:block; border-bottom:none; padding-bottom:24px; margin-bottom:16px; }
+      .nav-close-btn{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.2); color:white; width:52px; height:52px; border-radius:50%; font-size:1.35rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; transition:background .25s, border-color .25s, transform .2s; }
+      .nav-close-btn:hover{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.5); transform:scale(1.05); }
+      nav.nav-open .nav-links{ transform:translateX(0); opacity:1; visibility:visible; }
+      .nav-cta-mob{ display:block; border-bottom:none; padding-top:24px; }
+      .nav-cta-mob .nav-cta{ display:inline-block; width:100%; text-align:center; padding:16px 24px; font-size:1.05rem; letter-spacing:.06em; box-shadow:0 4px 20px rgba(139,58,42,.35); transition:opacity .25s, transform .25s, box-shadow .25s; }
+      .nav-cta-mob .nav-cta:hover{ opacity:1; transform:translateY(-2px); box-shadow:0 8px 28px rgba(139,58,42,.45); }
+      body.nav-open{ overflow:hidden; }
+      .logo img{width:56px;height:56px} .logo-text .line1{font-size:1.25rem} .logo-text .line2{font-size:.9rem}
+      .hero{grid-template-columns:1fr;min-height:auto}
+      .hero-left{padding:40px 22px 28px} .hero-right{padding:20px 22px 40px} .hero-img-wrap{min-height:380px} .hero-img-wrap img{min-height:380px; max-width:100%}
+      .bubble-row:nth-child(2){ margin-left:0 }
+      .stats{padding:48px 22px; gap:16px} .stat{min-width:0; flex:1 1 130px; padding:28px 20px}
+      .about{grid-template-columns:1fr;padding:48px 20px 56px;gap:32px}
+      .about-text{ order:1; text-align:left; max-width:100% }
+      .about-text h2{ font-size:clamp(1.5rem,5vw,2rem); margin-bottom:14px; line-height:1.25 }
+      .about-text p{ max-width:100%; font-size:.95rem; margin-bottom:14px }
+      .about-text .btn-outline{ margin-top:8px }
+      .about-imgs{ order:2; height:auto; min-height:280px; grid-template-columns:1fr 1fr; grid-template-rows:200px 140px; gap:10px }
+      .about-imgs .ai:first-child{ grid-column:1 / -1; grid-row:1; min-height:200px }
+      .about-imgs .ai:nth-child(2){ grid-row:2 }
+      .about-imgs .ai:nth-child(3){ grid-row:2 }
+      .menu,.events,.testi{padding:60px 22px}
+      .menu-grid,.testi-grid,.events-grid{grid-template-columns:1fr}
+      .cta-ban{padding:56px 22px}
+      footer{padding:44px 22px 22px} .ft{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <img src="images/logo.png" alt="Traiteur Bouarakia"/>
+    <span class="logo-text"><span class="line1">Traiteur</span><span class="line2">Bouarakia</span></span>
+  </a>
+  <ul class="nav-links">
+    <li class="nav-close-li"><button type="button" class="nav-close-btn" id="nav-close" aria-label="Close menu">✕</button></li>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#reserve">Contact</a></li>
+    <li class="nav-cta-mob"><a href="#reserve" class="nav-cta">Contacts</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#reserve" class="nav-cta">Contacts</a>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="bubble-wrap fade">
+      <span class="bubble-row"><span class="bubble">Delicious</span></span>
+      <span class="bubble-row"><span class="bubble">moment</span></span>
+    </div>
+    <p class="hero-label fade d1">YOUR DELIGHT</p>
+    <h2 class="hero-tagline fade d2">Make your day great with food you trust easy style</h2>
+  </div>
+  <div class="hero-right fade d1">
+    <div class="hero-img-wrap">
+      <img src="images/image11.jpg" alt="Traiteur Bouarakia"/>
+      <div class="hero-pill">
+        <div class="hero-pill-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <span>Shine brighter with expert flavor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" id="numbers" aria-label="Our numbers">
+  <div class="stat"><span class="stat-num">12+</span><div class="stat-lbl">Years of Experience</div></div>
+  <div class="stat"><span class="stat-num">280</span><div class="stat-lbl">Menu Items</div></div>
+  <div class="stat"><span class="stat-num">45k</span><div class="stat-lbl">Happy Customers</div></div>
+  <div class="stat"><span class="stat-num">18</span><div class="stat-lbl">Awards Won</div></div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-imgs">
+    <div class="ai"><img src="images/image4.jpg" alt="Traiteur Bouarakia – cuisine"/></div>
+    <div class="ai"><img src="images/image5.jpg" alt="Traiteur Bouarakia – plats"/></div>
+    <div class="ai"><img src="images/image6.jpg" alt="Traiteur Bouarakia – service"/></div>
+  </div>
+  <div class="about-text">
+    <span class="tag">About Us</span>
+    <h2>We craft culinary experiences worth remembering</h2>
+    <p>At Bite, every dish tells a story. We source the finest local ingredients and pair them with timeless techniques to craft meals that linger long after the last bite.</p>
+    <p>Whether it's an intimate dinner for two or a grand celebration, our dedicated team ensures every moment is perfect.</p>
+    <a href="#" class="btn-outline">Discover Our Story</a>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="sec-head">
+    <div><span class="tag">Our Menu</span><h2>Crafted with passion,<br>served with love</h2></div>
+    <a href="menu.html" class="nav-cta">View Full Menu</a>
+  </div>
+  <div class="menu-grid">
+    <div class="mc">
+      <div class="mc-img"><img src="images/image7.jpg" alt="Traiteur Bouarakia – plat"/></div>
+      <div class="mc-body"><h3>Garden Fresh Salad</h3><p>Crisp greens, heirloom tomatoes and our house lemon-herb vinaigrette.</p><div class="mc-foot"><span class="price">$14</span><button class="btn-ord">Order Now</button></div></div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><img src="images/image8.webp" alt="Traiteur Bouarakia – cuisine"/></div>
+      <div class="mc-body"><h3>Pan-Seared Salmon</h3><p>Atlantic salmon with capers, dill butter and roasted seasonal vegetables.</p><div class="mc-foot"><span class="price">$32</span><button class="btn-ord">Order Now</button></div></div>
+    </div>
+    <div class="mc">
+      <div class="mc-img"><img src="images/image9.webp" alt="Traiteur Bouarakia – service"/></div>
+      <div class="mc-body"><h3>Wood-Fire Pizza</h3><p>Slow-fermented dough, buffalo mozzarella, San Marzano tomato and fresh basil.</p><div class="mc-foot"><span class="price">$22</span><button class="btn-ord">Order Now</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="services">
+  <div class="sec-head">
+    <div><span class="tag">Our Services</span><h2>How we can serve<br>you best</h2></div>
+    <a href="services.html" class="btn-outline">See All Services</a>
+  </div>
+  <div class="events-grid">
+    <div class="ev">
+      <div class="ev-img"><img src="images/image1.png" alt="Traiteur Bouarakia – traiteur"/><span class="ev-badge">Popular</span></div>
+      <div class="ev-body"><div class="ev-date">Full-service catering</div><h3>Catering</h3><p>From weddings and corporate events to private parties—we create custom menus and handle every detail so you can enjoy the moment.</p></div>
+    </div>
+    <div class="ev">
+      <div class="ev-img"><img src="images/image2.webp" alt="Traiteur Bouarakia – événements privés"/><span class="ev-badge">Private</span></div>
+      <div class="ev-body"><div class="ev-date">Exclusive experiences</div><h3>Private Events</h3><p>Host an intimate dinner or a chef’s table in your space. We bring the kitchen, the menu, and the service to you.</p></div>
+    </div>
+    <div class="ev">
+      <div class="ev-img"><img src="images/image10.webp" alt="Traiteur Bouarakia – restaurant"/></div>
+      <div class="ev-body"><div class="ev-date">Dine in or take away</div><h3>Dine In & Takeaway</h3><p>Enjoy our dishes at the table or order to take home. Same quality, your choice—every day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="testi" id="testimonials">
+  <div class="sec-head"><div><span class="tag">Testimonials</span><h2>What our guests<br>are saying</h2></div></div>
+  <div class="testi-grid">
+    <div class="tc"><div class="stars">★★★★★</div><p>"An unforgettable dining experience. The salmon was cooked to perfection and the ambiance felt like a special occasion every time."</p><div class="rev"><div class="rev-av">S</div><div><div class="rev-name">Sophia M.</div><div class="rev-role">Food Blogger</div></div></div></div>
+    <div class="tc"><div class="stars">★★★★★</div><p>"We hosted our anniversary dinner here and the staff went above and beyond. Every detail was thoughtful and the food was divine."</p><div class="rev"><div class="rev-av">J</div><div><div class="rev-name">James & Lily K.</div><div class="rev-role">Regular Guests</div></div></div></div>
+    <div class="tc"><div class="stars">★★★★★</div><p>"The Chef's Table experience is worth every penny. A true culinary journey I've already recommended to all my friends."</p><div class="rev"><div class="rev-av">R</div><div><div class="rev-name">Rania A.</div><div class="rev-role">Restaurant Critic</div></div></div></div>
+  </div>
+</section>
+
+<section class="cta-ban" id="reserve">
+  <h2>Ready to experience the finest dining in town?</h2>
+  <a href="#" class="btn-white">Book a Table</a>
+</section>
+
+<footer>
+  <div class="ft">
+    <div class="fb">
+      <a href="#" class="logo"><img src="images/logo.png" alt="Traiteur Bouarakia"/><span class="logo-text"><span class="line1">Traiteur</span><span class="line2">Bouarakia</span></span></a>
+      <p>Where every bite is a celebration of flavor, crafted with passion and served with heart.</p>
+    </div>
+    <div class="fc"><h4>Pages</h4><ul><li><a href="#">Home</a></li><li><a href="#">About Us</a></li><li><a href="menu.html">Our Menu</a></li><li><a href="#services">Services</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div class="fc"><h4>Services</h4><ul><li><a href="#">Dine In</a></li><li><a href="#">Takeaway</a></li><li><a href="#">Catering</a></li><li><a href="#">Private Events</a></li><li><a href="#">Gift Cards</a></li></ul></div>
+    <div class="fc"><h4>Contact</h4><ul><li><a href="#">📍 42 Gourmet Street</a></li><li><a href="#">📞 +1 (555) 234-5678</a></li><li><a href="#">✉️ hello@bite.com</a></li><li><a href="#">Mon–Sun: 11am – 11pm</a></li></ul></div>
+  </div>
+  <div class="fb-bot"><p>© 2026 Traiteur Bouarakia. All rights reserved.</p></div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.querySelector('nav');
+  var openBtn=document.getElementById('hamburger');
+  var closeBtn=document.getElementById('nav-close');
+  var links=document.querySelectorAll('.nav-links a');
+  function closeMenu(){ nav.classList.remove('nav-open'); document.body.classList.remove('nav-open'); }
+  function toggleMenu(){ nav.classList.toggle('nav-open'); document.body.classList.toggle('nav-open'); }
+  if(openBtn){ openBtn.onclick=toggleMenu; }
+  if(closeBtn){ closeBtn.onclick=closeMenu; }
+  links.forEach(function(a){ a.onclick=closeMenu; });
+})();
+</script>
+</body>
+</html>

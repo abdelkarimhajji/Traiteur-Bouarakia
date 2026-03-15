@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Services – Traiteur Bouarakia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    /* ============================================
+       BITE – DESIGN TOKENS (same as homepage)
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:      #f0ebe3;
+      --cream-dark: #e6dfd5;
+      --dark:       #1c1c1c;
+      --rust:       #8b3a2a;
+      --rust-light: #c87060;
+      --olive:      #5a6e3a;
+      --white:      #ffffff;
+      --muted:      #6b6560;
+      --f-display:  'Playfair Display', Georgia, serif;
+      --f-body:     'DM Sans', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--f-body); background: var(--cream); color: var(--dark); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+    /* ── NAV (matches index.html) ── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 14px 52px; background: #111; border-bottom: 1px solid #222; }
+    .logo { display: flex; align-items: center; gap: 16px; text-decoration: none; color: white; }
+    .logo img { width: 72px; height: 72px; object-fit: contain; display: block; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-text .line1 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; letter-spacing: .02em; color: white; }
+    .logo-text .line2 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 500; letter-spacing: .04em; color: rgba(255,255,255,.85); }
+    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: .93rem; font-weight: 500; color: #ccc; transition: color .2s; }
+    .nav-links a.active, .nav-links a:hover { color: white; }
+    .nav-cta { background: var(--rust); color: white; border-radius: 50px; padding: 11px 26px; font-size: .93rem; font-weight: 600; text-decoration: none; transition: opacity .2s; }
+    .nav-cta:hover { opacity: .9; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px; padding: 10px; background: transparent; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; cursor: pointer; transition: all .25s; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: white; border-radius: 1px; transition: transform .25s, opacity .25s; }
+    nav.nav-open .hamburger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    nav.nav-open .hamburger span:nth-child(2) { opacity: 0; }
+    nav.nav-open .hamburger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .nav-cta-mob { display: none; }
+    .nav-close-li { display: none; }
+    .btn-rust { background: var(--rust); color: white; border: none; border-radius: 50px; padding: 11px 26px; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: background .2s; }
+    .btn-rust:hover { background: #7a3224; }
+    .btn-outline { border: 2px solid var(--rust); color: var(--rust); background: transparent; border-radius: 50px; padding: 11px 26px; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all .2s; }
+    .btn-outline:hover { background: var(--rust); color: white; }
+    .btn-white { background: white; color: var(--rust); border: none; border-radius: 50px; padding: 13px 30px; font-size: 0.92rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; transition: all .2s; }
+    .btn-white:hover { background: var(--cream); transform: translateY(-2px); }
+
+    /* ── SHARED TYPOGRAPHY (identical to homepage) ── */
+    .tag { display: inline-flex; align-items: center; gap: 9px; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.7rem; font-weight: 600; color: var(--rust); margin-bottom: 14px; }
+    .tag::before { content: ''; width: 26px; height: 2px; background: var(--rust); flex-shrink: 0; }
+    .h2 { font-family: var(--f-display); font-size: clamp(2rem, 3.2vw, 2.9rem); font-weight: 800; line-height: 1.12; margin-bottom: 46px; }
+    .h2 em { font-style: italic; color: var(--rust); }
+    .sec-hdr { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 46px; flex-wrap: wrap; gap: 16px; }
+    .sec-hdr .h2 { margin-bottom: 0; }
+
+    /* ── SCROLL REVEAL (identical to homepage) ── */
+    .rv { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .rv.show { opacity: 1; transform: translateY(0); }
+
+    /* ── FOOTER (matches index.html) ── */
+    footer { background: #111; color: #ccc; padding: 60px 52px 28px; }
+    .ft { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 44px; }
+    .fb p { font-size: .87rem; line-height: 1.72; color: #777; max-width: 240px; margin-top: 10px; }
+    .fc h4 { font-size: .87rem; font-weight: 700; color: white; margin-bottom: 16px; }
+    .fc ul { list-style: none; }
+    .fc ul li { margin-bottom: 9px; }
+    .fc ul li a { text-decoration: none; color: #777; font-size: .85rem; }
+    .fc ul li a:hover { color: white; }
+    .fb-bot { border-top: 1px solid #222; padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .fb-bot p { font-size: .8rem; color: #444; }
+
+    /* ══════════════════════════════════
+       PAGE HERO
+    ══════════════════════════════════ */
+    .page-hero { height: 500px; position: relative; overflow: hidden; display: flex; align-items: center; margin-top: 78px; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('images/image11.jpg'); background-size: cover; background-position: center; filter: brightness(0.35); }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(28,28,28,0.65), rgba(139,58,42,0.28)); }
+    .hero-content { position: relative; z-index: 2; padding: 0 80px; max-width: 680px; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.73rem; font-weight: 500; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.13em; margin-bottom: 20px; }
+    .breadcrumb a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color .2s; }
+    .breadcrumb a:hover { color: white; }
+    .breadcrumb .sep, .breadcrumb .cur { color: var(--rust-light); }
+    .hero-content h1 { font-family: var(--f-display); font-size: clamp(2.8rem, 5vw, 4.8rem); font-weight: 800; color: white; line-height: 1.06; margin-bottom: 18px; }
+    .hero-content h1 em { font-style: italic; color: var(--rust-light); }
+    .hero-content p { font-size: 1rem; color: rgba(255,255,255,0.7); line-height: 1.76; max-width: 450px; }
+    .hero-deco { position: absolute; right: 100px; top: 50%; transform: translateY(-50%); width: 250px; height: 250px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
+    .hero-deco::after { content: ''; display: block; width: 182px; height: 182px; border-radius: 50%; border: 1px solid rgba(200,112,96,0.32); }
+
+    /* ══════════════════════════════════
+       INTRO BAND
+    ══════════════════════════════════ */
+    .intro-band { background: var(--rust); padding: 34px 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .intro-band p { color: rgba(255,255,255,0.88); font-size: 1rem; line-height: 1.72; max-width: 600px; }
+    .intro-band p strong { color: white; }
+
+    /* ══════════════════════════════════
+       SERVICES GRID
+    ══════════════════════════════════ */
+    .services-sec { padding: 96px 80px; }
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+    /* base card */
+    .scard { border-radius: 24px; overflow: hidden; background: var(--white); box-shadow: 0 2px 18px rgba(0,0,0,.07); transition: transform .3s, box-shadow .3s; }
+    .scard:hover { transform: translateY(-7px); box-shadow: 0 22px 56px rgba(0,0,0,.13); }
+
+    /* featured spans 2 cols, horizontal layout */
+    .scard-feat { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; }
+    .scard-feat .scard-img { min-height: 340px; }
+
+    .scard-img { overflow: hidden; }
+    .scard-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+    .scard:hover .scard-img img { transform: scale(1.06); }
+
+    .scard-body { padding: 32px 28px; display: flex; flex-direction: column; justify-content: center; }
+    .scard-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 14px; }
+    .scard-tag { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--rust); margin-bottom: 7px; }
+    .scard-body h3 { font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; line-height: 1.15; margin-bottom: 10px; color: var(--dark); }
+    .scard-body p { font-size: 0.87rem; line-height: 1.78; color: var(--muted); margin-bottom: 18px; }
+    .scard-link { display: inline-flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 600; color: var(--rust); text-decoration: none; transition: gap .2s; }
+    .scard-link:hover { gap: 13px; }
+
+    /* std card image height */
+    .scard-std .scard-img { height: 192px; }
+    .scard-std .scard-body { padding: 22px 24px; }
+    .scard-std .scard-body h3 { font-size: 1.35rem; }
+
+    /* dark variant */
+    .scard-dark { background: var(--dark); }
+    .scard-dark .scard-icon { background: rgba(255,255,255,0.08); }
+    .scard-dark .scard-body h3 { color: white; }
+    .scard-dark .scard-body p { color: rgba(255,255,255,0.56); }
+    .scard-dark .scard-tag { color: var(--rust-light); }
+    .scard-dark .scard-link { color: var(--rust-light); }
+
+    /* rust variant */
+    .scard-rust { background: var(--rust); }
+    .scard-rust .scard-icon { background: rgba(255,255,255,0.15); }
+    .scard-rust .scard-body h3 { color: white; }
+    .scard-rust .scard-body p { color: rgba(255,255,255,0.76); }
+    .scard-rust .scard-tag { color: rgba(255,255,255,0.58); }
+    .scard-rust .scard-link { color: white; }
+
+    /* ══════════════════════════════════
+       PROCESS STEPS
+    ══════════════════════════════════ */
+    .process-sec { background: var(--dark); padding: 96px 80px; color: white; }
+    .process-sec .tag { color: var(--rust-light); }
+    .process-sec .tag::before { background: var(--rust-light); }
+    .process-sec .h2 { color: white; }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); position: relative; margin-top: 52px; }
+    .steps::before { content: ''; position: absolute; top: 30px; left: 13%; right: 13%; height: 1px; background: rgba(255,255,255,0.1); z-index: 0; }
+    .step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+    .step-n { width: 60px; height: 60px; border-radius: 50%; background: var(--rust); color: white; font-family: var(--f-display); font-size: 1.45rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 0 0 8px rgba(139,58,42,0.18); }
+    .step h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .step p { font-size: 0.82rem; color: rgba(255,255,255,0.52); line-height: 1.7; }
+
+    /* ══════════════════════════════════
+       PACKAGES
+    ══════════════════════════════════ */
+    .pkg-sec { padding: 96px 80px; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 0; }
+    .pkg { border-radius: 24px; padding: 36px 32px; border: 2px solid var(--cream-dark); background: var(--white); position: relative; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .pkg:hover { border-color: var(--rust); transform: translateY(-5px); box-shadow: 0 18px 46px rgba(139,58,42,0.1); }
+    .pkg.feat { background: var(--rust); color: white; border-color: var(--rust); }
+    .pkg.feat:hover { box-shadow: 0 18px 46px rgba(139,58,42,0.35); }
+    .pkg-badge { position: absolute; top: 18px; right: 18px; background: var(--olive); color: white; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 50px; }
+    .pkg-tier { font-size: 0.73rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--rust); margin-bottom: 5px; }
+    .pkg.feat .pkg-tier { color: rgba(255,255,255,0.62); }
+    .pkg-name { font-family: var(--f-display); font-size: 1.8rem; font-weight: 700; margin-bottom: 5px; color: var(--dark); }
+    .pkg.feat .pkg-name { color: white; }
+    .pkg-price { font-size: 2.4rem; font-weight: 700; line-height: 1; margin-bottom: 3px; color: var(--dark); }
+    .pkg.feat .pkg-price { color: white; }
+    .pkg-per { font-size: 0.78rem; color: var(--muted); margin-bottom: 24px; }
+    .pkg.feat .pkg-per { color: rgba(255,255,255,0.6); }
+    .pkg-list { list-style: none; margin-bottom: 28px; }
+    .pkg-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.86rem; line-height: 1.6; color: var(--muted); padding: 7px 0; border-bottom: 1px solid var(--cream-dark); }
+    .pkg.feat .pkg-list li { color: rgba(255,255,255,0.8); border-bottom-color: rgba(255,255,255,0.12); }
+    .pkg-list li::before { content: '✓'; color: var(--olive); font-weight: 700; flex-shrink: 0; }
+    .pkg.feat .pkg-list li::before { color: rgba(255,255,255,0.55); }
+    .btn-pkg { width: 100%; padding: 13px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 2px solid var(--rust); color: var(--rust); background: transparent; transition: all .2s; text-decoration: none; display: block; text-align: center; font-family: var(--f-body); }
+    .btn-pkg:hover { background: var(--rust); color: white; }
+    .pkg.feat .btn-pkg { background: white; color: var(--rust); border-color: white; }
+    .pkg.feat .btn-pkg:hover { background: var(--cream); }
+
+    /* ══════════════════════════════════
+       GALLERY STRIP
+    ══════════════════════════════════ */
+    .gallery { display: grid; grid-template-columns: repeat(5,1fr); height: 268px; }
+    .gallery div { overflow: hidden; }
+    .gallery div img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.82); transition: transform .5s, filter .4s; }
+    .gallery div:hover img { transform: scale(1.08); filter: brightness(1); }
+
+    /* ══════════════════════════════════
+       CTA SECTION
+    ══════════════════════════════════ */
+    .cta-sec { padding: 96px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .cta-text .h2 { margin-bottom: 18px; }
+    .cta-text p { font-size: .92rem; line-height: 1.82; color: var(--muted); margin-bottom: 28px; max-width: 400px; }
+    .cta-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .cta-visual { position: relative; }
+    .cta-main { border-radius: 28px; overflow: hidden; height: 420px; }
+    .cta-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cta-float { position: absolute; bottom: -24px; left: -28px; width: 164px; height: 164px; border-radius: 20px; overflow: hidden; border: 5px solid var(--cream); box-shadow: 0 12px 34px rgba(0,0,0,.15); }
+    .cta-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cta-badge { position: absolute; top: 26px; right: -16px; background: var(--olive); color: white; border-radius: 50%; width: 92px; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 600; text-align: center; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 8px 22px rgba(90,110,58,0.3); }
+    .cta-badge strong { font-size: 1.35rem; line-height: 1; display: block; }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .svc-grid { grid-template-columns: 1fr 1fr; }
+      .scard-feat { grid-column: span 2; }
+      .steps { grid-template-columns: repeat(2,1fr); gap: 40px; }
+      .steps::before { display: none; }
+      .pkg-grid { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; }
+      .cta-sec { grid-template-columns: 1fr; }
+      .cta-float, .cta-badge { display: none; }
+    }
+    @media (max-width: 920px) {
+      nav { padding: 14px 22px; }
+      .nav-right { display: flex; align-items: center; }
+      .hamburger { display: flex; }
+      .nav-cta { display: none; }
+      .nav-links { position: fixed; top: 0; left: 0; right: 0; width: 100%; height: 100vh; background: linear-gradient(165deg, #0f0e0d 0%, #1a1514 35%, #151210 100%); flex-direction: column; justify-content: center; padding: 100px 28px 50px; gap: 0; z-index: 201; transform: translateX(100%); opacity: 0; visibility: hidden; transition: transform .35s cubic-bezier(.25,.46,.45,.94), opacity .35s ease, visibility .35s; box-shadow: -20px 0 60px rgba(0,0,0,.5); }
+      nav.nav-open { z-index: 202; }
+      .nav-links::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--rust), var(--olive), transparent); opacity: .4; }
+      .nav-links li { margin: 0; border-bottom: 1px solid rgba(255,255,255,.06); transition: background .25s ease; }
+      .nav-links li:not(.nav-close-li):not(.nav-cta-mob):hover { background: rgba(255,255,255,.03); }
+      .nav-links a { display: block; padding: 18px 20px 18px 24px; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: rgba(255,255,255,.88); letter-spacing: .04em; transition: color .25s ease, padding-left .25s ease; border-left: 3px solid transparent; }
+      .nav-links a:hover { color: white; padding-left: 28px; border-left-color: var(--rust); }
+      .nav-close-li { display: block; border-bottom: none; padding-bottom: 24px; margin-bottom: 16px; }
+      .nav-close-btn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.2); color: white; width: 52px; height: 52px; border-radius: 50%; font-size: 1.35rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; transition: background .25s, border-color .25s, transform .2s; }
+      .nav-close-btn:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.5); transform: scale(1.05); }
+      nav.nav-open .nav-links { transform: translateX(0); opacity: 1; visibility: visible; }
+      .nav-cta-mob { display: block; border-bottom: none; padding-top: 24px; }
+      .nav-cta-mob .nav-cta { display: inline-block; width: 100%; text-align: center; padding: 16px 24px; font-size: 1.05rem; letter-spacing: .06em; box-shadow: 0 4px 20px rgba(139,58,42,.35); transition: opacity .25s, transform .25s, box-shadow .25s; }
+      .nav-cta-mob .nav-cta:hover { opacity: 1; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(139,58,42,.45); }
+      body.nav-open { overflow: hidden; }
+      .logo img { width: 56px; height: 56px; }
+      .logo-text .line1 { font-size: 1.25rem; }
+      .logo-text .line2 { font-size: .9rem; }
+    }
+    @media (max-width: 768px) {
+      .logo img { width: 56px; height: 56px; }
+      .logo-text .line1 { font-size: 1.25rem; }
+      .logo-text .line2 { font-size: .9rem; }
+      .hero-content { padding: 0 24px; }
+      .hero-deco { display: none; }
+      .intro-band { padding: 28px 24px; }
+      .services-sec, .process-sec, .pkg-sec, .cta-sec { padding: 60px 24px; }
+      .svc-grid { grid-template-columns: 1fr; }
+      .scard-feat { grid-column: span 1; display: block; }
+      .scard-feat .scard-img { height: 215px; min-height: unset; }
+      .gallery { grid-template-columns: repeat(3,1fr); }
+      .gallery div:nth-child(4), .gallery div:nth-child(5) { display: none; }
+      footer { padding: 44px 22px 22px; }
+      .ft { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV (same as homepage) ── -->
+<nav>
+  <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="Traiteur Bouarakia"/>
+    <span class="logo-text"><span class="line1">Traiteur</span><span class="line2">Bouarakia</span></span>
+  </a>
+  <ul class="nav-links">
+    <li class="nav-close-li"><button type="button" class="nav-close-btn" id="nav-close" aria-label="Close menu">✕</button></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="#offer" class="active">What We Offer</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="nav-cta-mob"><a href="#contact" class="nav-cta">Contacts</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta">Contacts</a>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ── -->
+<section class="page-hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep"> › </span><span class="cur">Our Services</span></div>
+    <h1>Everything you need,<br><em>crafted for you</em></h1>
+    <p>From intimate dinners to lavish celebrations — discover the full range of experiences we've designed with care, flavor, and heart.</p>
+  </div>
+  <div class="hero-deco"></div>
+</section>
+
+<!-- ── INTRO BAND ── -->
+<div class="intro-band">
+  <p>At <strong>Traiteur Bouarakia</strong>, we go beyond food. We craft complete experiences — whether you're dining in, hosting a private event, or ordering a feast for delivery. Every service is backed by our promise of exceptional quality.</p>
+  <a href="#packages" class="btn-white">View Packages</a>
+</div>
+
+<!-- ── SERVICES ── -->
+<section class="services-sec" id="offer">
+  <span class="tag">What We Offer</span>
+  <h2 class="h2 rv">Services tailored to<br><em>every occasion</em></h2>
+  <div class="svc-grid">
+
+    <div class="scard scard-feat rv">
+      <div class="scard-img"><img src="images/image4.jpg" alt="Traiteur Bouarakia – fine dining"/></div>
+      <div class="scard-body">
+        <div class="scard-icon">🍽️</div>
+        <div class="scard-tag">Signature Service</div>
+        <h3>Fine Dine-In Experience</h3>
+        <p>Step into a world of refined elegance. Our dine-in service offers an immersive culinary journey with seasonal tasting menus, sommelier-curated wine pairings, and attentive tableside service in our beautifully designed dining room.</p>
+        <a href="#" class="scard-link">Explore the experience <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="scard scard-std rv">
+      <div class="scard-img"><img src="images/image5.jpg" alt="Traiteur Bouarakia – takeaway"/></div>
+      <div class="scard-body">
+        <div class="scard-icon">📦</div>
+        <div class="scard-tag">Convenience</div>
+        <h3>Gourmet Takeaway</h3>
+        <p>Restaurant-quality meals packaged with care. Our chefs prepare each order fresh so every bite at home is perfect.</p>
+        <a href="#" class="scard-link">Order now <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="scard scard-std scard-dark rv">
+      <div class="scard-img"><img src="images/image6.jpg" alt="Traiteur Bouarakia – private events"/></div>
+      <div class="scard-body">
+        <div class="scard-icon">🥂</div>
+        <div class="scard-tag">Celebrations</div>
+        <h3>Private Events</h3>
+        <p>Weddings, corporate dinners, birthdays — our events team handles every detail so you can simply enjoy the moment.</p>
+        <a href="#" class="scard-link">Plan your event <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="scard scard-std scard-rust rv">
+      <div class="scard-img"><img src="images/image7.jpg" alt="Traiteur Bouarakia – catering"/></div>
+      <div class="scard-body">
+        <div class="scard-icon" style="background:rgba(255,255,255,0.15)">🍱</div>
+        <div class="scard-tag">Catering</div>
+        <h3>Full-Service Catering</h3>
+        <p>We bring the Bite experience to your venue. Fully customizable menus with dedicated staff for any scale.</p>
+        <a href="#" class="scard-link">Get a quote <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="scard scard-std rv">
+      <div class="scard-img"><img src="images/image8.webp" alt="Traiteur Bouarakia – atelier"/></div>
+      <div class="scard-body">
+        <div class="scard-icon">👨‍🍳</div>
+        <div class="scard-tag">Education</div>
+        <h3>Culinary Workshops</h3>
+        <p>Hands-on classes led by our head chefs covering knife skills to mastering classic sauces — for all levels.</p>
+        <a href="#" class="scard-link">Book a class <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="scard scard-std rv">
+      <div class="scard-img"><img src="images/image9.webp" alt="Traiteur Bouarakia – dégustation"/></div>
+      <div class="scard-body">
+        <div class="scard-icon">🍷</div>
+        <div class="scard-tag">Beverage</div>
+        <h3>Wine & Spirits Tasting</h3>
+        <p>Guided by our sommelier through rare vintages and artisan spirits, paired with seasonal small plates.</p>
+        <a href="#" class="scard-link">Join a tasting <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section class="process-sec" id="process">
+  <span class="tag">How It Works</span>
+  <h2 class="h2">From your first inquiry<br>to an <em>unforgettable meal</em></h2>
+  <div class="steps">
+    <div class="step rv"><div class="step-n">01</div><h4>Choose Your Service</h4><p>Browse our offerings and select the experience that fits your occasion and vision.</p></div>
+    <div class="step rv"><div class="step-n">02</div><h4>Consult With Us</h4><p>Our team reaches out to understand your preferences, dietary needs, and every special detail.</p></div>
+    <div class="step rv"><div class="step-n">03</div><h4>We Craft Your Menu</h4><p>Our chefs design a bespoke menu using seasonal, locally sourced ingredients chosen just for you.</p></div>
+    <div class="step rv"><div class="step-n">04</div><h4>Experience the Magic</h4><p>Sit back and enjoy. We handle every detail so your only job is to savour every single bite.</p></div>
+  </div>
+</section>
+
+<!-- ── PACKAGES ── -->
+<section class="pkg-sec" id="packages">
+  <span class="tag">Pricing</span>
+  <h2 class="h2 rv">Simple, transparent<br><em>packages</em></h2>
+  <div class="pkg-grid">
+    <div class="pkg rv">
+      <div class="pkg-tier">Starter</div>
+      <div class="pkg-name">Essential</div>
+      <div class="pkg-price">$49</div>
+      <div class="pkg-per">per person · minimum 4 guests</div>
+      <ul class="pkg-list"><li>3-course set menu</li><li>Welcome drink included</li><li>Standard table setup</li><li>2-hour dining window</li><li>Seasonal dessert</li></ul>
+      <a href="#" class="btn-pkg">Get Started</a>
+    </div>
+    <div class="pkg feat rv">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-tier">Signature</div>
+      <div class="pkg-name">Premium</div>
+      <div class="pkg-price">$89</div>
+      <div class="pkg-per">per person · minimum 2 guests</div>
+      <ul class="pkg-list"><li>5-course tasting menu</li><li>Wine pairing included</li><li>Priority seating & décor</li><li>Dedicated server</li><li>Custom cake or dessert</li><li>Complimentary aperitifs</li></ul>
+      <a href="#" class="btn-pkg">Reserve Now</a>
+    </div>
+    <div class="pkg rv">
+      <div class="pkg-tier">Ultimate</div>
+      <div class="pkg-name">Prestige</div>
+      <div class="pkg-price">$149</div>
+      <div class="pkg-per">per person · fully bespoke</div>
+      <ul class="pkg-list"><li>7-course chef's tasting</li><li>Premium wine & cocktails</li><li>Private dining room</li><li>Chef's table experience</li><li>Bespoke décor & flowers</li><li>Valet parking included</li></ul>
+      <a href="#" class="btn-pkg">Enquire Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<div class="gallery" id="gallery">
+  <div><img src="images/image1.png" alt="Traiteur Bouarakia"/></div>
+  <div><img src="images/image2.webp" alt="Traiteur Bouarakia"/></div>
+  <div><img src="images/image3.jpg" alt="Traiteur Bouarakia"/></div>
+  <div><img src="images/image4.jpg" alt="Traiteur Bouarakia"/></div>
+  <div><img src="images/image5.jpg" alt="Traiteur Bouarakia"/></div>
+</div>
+
+<!-- ── CTA ── -->
+<section class="cta-sec" id="contact">
+  <div class="cta-text rv">
+    <span class="tag">Get In Touch</span>
+    <h2 class="h2">Let's plan your <em>perfect dining</em> experience</h2>
+    <p>Whether you're planning an intimate celebration or a large corporate event, our team is ready to create something truly exceptional for you.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-rust">Make a Reservation</a>
+      <a href="#" class="btn-outline">Talk to Our Team</a>
+    </div>
+  </div>
+  <div class="cta-visual rv">
+    <div class="cta-main"><img src="images/image11.jpg" alt="Traiteur Bouarakia"/></div>
+    <div class="cta-float"><img src="images/image10.webp" alt="Traiteur Bouarakia"/></div>
+    <div class="cta-badge"><strong>★ 4.9</strong>Rated by<br>guests</div>
+  </div>
+</section>
+
+<!-- ── FOOTER (matches index.html) ── -->
+<footer>
+  <div class="ft">
+    <div class="fb">
+      <a href="index.html" class="logo"><img src="images/logo.png" alt="Traiteur Bouarakia"/><span class="logo-text"><span class="line1">Traiteur</span><span class="line2">Bouarakia</span></span></a>
+      <p>Where every bite is a celebration of flavor, crafted with passion and served with heart.</p>
+    </div>
+    <div class="fc"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="index.html#about">About Us</a></li><li><a href="menu.html">Our Menu</a></li><li><a href="index.html#services">Services</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div class="fc"><h4>Services</h4><ul><li><a href="#">Dine In</a></li><li><a href="#">Takeaway</a></li><li><a href="services.html">Catering</a></li><li><a href="#">Private Events</a></li><li><a href="#">Gift Cards</a></li></ul></div>
+    <div class="fc"><h4>Contact</h4><ul><li><a href="#">📍 42 Gourmet Street</a></li><li><a href="#">📞 +1 (555) 234-5678</a></li><li><a href="#">✉️ hello@bite.com</a></li><li><a href="#">Mon–Sun: 11am – 11pm</a></li></ul></div>
+  </div>
+  <div class="fb-bot"><p>© 2026 Traiteur Bouarakia. All rights reserved.</p></div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('show'), i * 80); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  (function(){
+    var nav=document.querySelector('nav');
+    var openBtn=document.getElementById('hamburger');
+    var closeBtn=document.getElementById('nav-close');
+    var links=document.querySelectorAll('.nav-links a');
+    function closeMenu(){ nav.classList.remove('nav-open'); document.body.classList.remove('nav-open'); }
+    function toggleMenu(){ nav.classList.toggle('nav-open'); document.body.classList.toggle('nav-open'); }
+    if(openBtn){ openBtn.onclick=toggleMenu; }
+    if(closeBtn){ closeBtn.onclick=closeMenu; }
+    links.forEach(function(a){ a.onclick=closeMenu; });
+  })();
+</script>
+</body>
+</html>
